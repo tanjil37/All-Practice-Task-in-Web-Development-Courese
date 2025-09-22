@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>displayUI</title>
+  </head>
+  <style>
+    #post-container {
+      max-width: 1160px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 20px;
+      row-gap: 30px;
+    }
+    .post-card {
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 1px 1px 1px 1px gray;
+      height: 100%;
+    }
+    .post-card p {
+      text-align: justify;
+    }
+  </style>
+  <body>
+    <button onclick="loadPost()">Load Post</button>
+    <div id="post-container"></div>
+
+    <script>
+      //   {
+      //       "userId": 1,
+      //       "id": 5,
+      //       "title": "nesciunt quas odio",
+      //       "body": "repudiandae veniam quaerat sunt sed\nalias aut fugiat sit autem sed est\nvoluptatem omnis possimus esse voluptatibus quis\nest aut tenetur dolor neque"
+      //   }
+
+      const loadPost = () => {
+        const url = "https://jsonplaceholder.typicode.com/posts";
+        fetch(url)
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data);
+            displayPosts(data);
+          });
+      };
+
+      const displayPosts = (posts) => {
+        const postContainer = document.getElementById("post-container");
+        postContainer.innerHTML = "";
+
+        posts.forEach((post) => {
+          const postCard = document.createElement("div");
+          postCard.innerHTML = `
+                <div class="post-card">
+                    <h2>${post.title}</h2>
+                    <p>${post.body}</p>
+
+                </div>
+                
+                `;
+          postContainer.append(postCard);
+        });
+      };
+
+      loadPost();
+    </script>
+  </body>
+</html>
